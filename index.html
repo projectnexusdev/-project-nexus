@@ -1,5 +1,5 @@
+<!
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -8,137 +8,341 @@
 <style>
 :root {
   --bg:#171C1B;
-  --panel:#293632;
+  --panel:#202927;
+  --panel2:#293632;
   --sage:#A6BBA9;
   --teal:#91AEB9;
-  --blue:#A3A9C7;
-  --lavender:#B9A9C6;
-  --taupe:#C6B69D;
+  --text:#F1F3EF;
+  --muted:#A4AEA7;
 }
 * {box-sizing:border-box}
 body {
   margin:0;
   background:var(--bg);
-  color:#f1f3ef;
+  color:var(--text);
   font-family:Arial,sans-serif;
 }
 header {
-  padding:18px;
-  background:var(--panel);
+  padding:20px;
+  border-bottom:1px solid #35413b;
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  border-bottom:1px solid #53645b;
+  justify-content:space-between;
 }
-.logo {font-size:23px;font-weight:bold;color:var(--sage)}
-main {display:flex;min-height:calc(100vh - 65px)}
+.logo {font-size:22px;font-weight:bold;letter-spacing:2px}
+.logo span {color:var(--sage)}
+.tagline {font-size:11px;color:var(--muted);margin-top:5px}
+.layout {display:flex;min-height:calc(100vh - 75px)}
 aside {
   width:220px;
-  background:var(--panel);
-  padding:15px;
+  padding:16px;
+  background:#1c2421;
+  border-right:1px solid #35413b;
 }
-button {
+nav button {
+  width:100%;
+  display:block;
+  text-align:left;
+  padding:13px;
+  margin:5px 0;
   border:0;
   border-radius:9px;
-  padding:12px;
-  margin:5px 0;
+  color:var(--text);
+  background:transparent;
+  font-size:14px;
   cursor:pointer;
-  background:var(--sage);
-  color:#17201b;
-  font-weight:bold;
 }
-nav button {width:100%;text-align:left}
-section {flex:1;padding:22px;min-width:0}
-.chat {
-  background:var(--panel);
-  border-radius:14px;
-  padding:16px;
-  min-height:350px;
-  display:flex;
-  flex-direction:column;
+nav button:hover,nav button.active {
+  background:var(--panel2);
+  color:var(--sage);
 }
-#messages {flex:1;overflow:auto}
-.message {padding:10px;border-bottom:1px solid #526058}
-small {color:var(--sage)}
-form {display:flex;gap:8px;margin-top:12px}
-input {
-  flex:1;min-width:0;padding:12px;border-radius:8px;
-  border:1px solid #718176;background:#171C1B;color:white
-}
+main {flex:1;padding:25px;min-width:0}
 .page {display:none}
 .page.active {display:block}
+h1 {font-size:27px;margin-top:5px}
+h2 {font-size:19px}
+.muted {color:var(--muted)}
+.card {
+  background:var(--panel);
+  border:1px solid #35413b;
+  border-radius:14px;
+  padding:18px;
+  margin:14px 0;
+}
+button.action {
+  background:var(--sage);
+  color:#17201b;
+  border:0;
+  border-radius:9px;
+  padding:11px 16px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 5px 5px 0;
+}
+button.secondary {
+  background:var(--panel2);
+  color:var(--text);
+}
+.chat {
+  height:280px;
+  overflow:auto;
+  background:#19211e;
+  border-radius:10px;
+  padding:14px;
+}
+.message {padding:9px 0;border-bottom:1px solid #303a35}
+.message b {color:var(--sage)}
+form {display:flex;gap:8px;margin-top:12px}
+input {
+  min-width:0;
+  flex:1;
+  padding:12px;
+  border-radius:9px;
+  border:1px solid #435149;
+  background:#19211e;
+  color:white;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:12px;
+}
+.small {font-size:13px;color:var(--muted)}
+.status {color:var(--sage);font-size:13px}
 @media(max-width:650px) {
-  main {display:block}
-  aside {width:100%}
-  nav {display:grid;grid-template-columns:repeat(2,1fr)}
-  section {padding:12px}
+  .layout {display:block}
+  aside {width:100%;border-right:0;border-bottom:1px solid #35413b}
+  nav {display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+  nav button {font-size:12px;padding:10px}
+  main {padding:16px}
 }
 </style>
 </head>
 <body>
+
 <header>
-  <div class="logo">✦ NEXUS</div>
-  <div>YOUR SPACE. YOUR PEOPLE.</div>
+  <div>
+    <div class="logo">PROJECT <span>NEXUS</span></div>
+    <div class="tagline">YOUR SPACE. YOUR PEOPLE.</div>
+  </div>
+  <div class="status">● Online</div>
 </header>
-<main>
+
+<div class="layout">
 <aside>
-  <h3>COMMUNITIES</h3>
-  <nav>
-    <button onclick="showPage('public')">🌐 Public GC</button>
-    <button onclick="showPage('discover')">🔎 Discover</button>
-    <button onclick="showPage('private')">🔒 Private GCs</button>
-    <button onclick="showPage('friends')">👥 Friends</button>
-    <button onclick="showPage('games')">🎮 Game Studio</button>
-    <button onclick="showPage('library')">🕹 Game Library</button>
-    <button onclick="showPage('sound')">🔊 Soundboard</button>
-    <button onclick="showPage('profile')">👤 Profile</button>
-    <button onclick="showPage('settings')">⚙️ Settings</button>
+  <nav id="navigation">
+    <button class="active" data-page="public">🌐 Public GC</button>
+    <button data-page="discover">🔎 Discover</button>
+    <button data-page="private">🔒 Private GCs</button>
+    <button data-page="friends">👥 Friends</button>
+    <button data-page="voice">🎙 Voice Rooms</button>
+    <button data-page="studio">🎮 Game Studio</button>
+    <button data-page="library">🕹 Game Library</button>
+    <button data-page="soundboard">🔊 Soundboard</button>
+    <button data-page="profile">👤 Profile</button>
+    <button data-page="plus">✦ NEXUS Plus</button>
+    <button data-page="settings">⚙ Settings</button>
   </nav>
 </aside>
-<section>
-<div id="public" class="page active">
-<h2>NEXUS PUBLIC GC</h2>
-<p>Welcome to the community. Your space starts here.</p>
-<div class="chat">
-<div id="messages">
-<div class="message"><b>NEXUS</b><br><small>Welcome to PROJECT NEXUS!</small></div>
-<div class="message"><b>Community Member</b><br><small>Welcome everyone!</small></div>
-</div>
-<form id="chatForm">
-<input id="messageInput" placeholder="Write a message..." autocomplete="off">
-<button type="submit">Send</button>
-</form>
-</div>
-</div>
-<div id="discover" class="page"><h2>Discover Communities</h2><p>Find public communities to join.</p></div>
-<div id="private" class="page"><h2>Private Communities</h2><p>Private communities are invitation-only.</p></div>
-<div id="friends" class="page"><h2>Friends</h2><p>Your friends and direct messages will appear here.</p></div>
-<div id="games" class="page"><h2>Game Studio</h2><p>Create and share mini-games.</p></div>
-<div id="library" class="page"><h2>Game Library</h2><p>Discover community-created games.</p></div>
-<div id="sound" class="page"><h2>Soundboard</h2><p>Your custom soundboard will live here.</p></div>
-<div id="profile" class="page"><h2>Your Profile</h2><p>Customize your NEXUS identity.</p></div>
-<div id="settings" class="page"><h2>Settings</h2><p>Account and security settings.</p></div>
+
+<main>
+
+<section class="page active" id="public">
+  <h1>NEXUS PUBLIC GC</h1>
+  <p class="muted">The central place for the NEXUS community.</p>
+  <div class="card">
+    <div class="chat" id="chat">
+      <div class="message"><b>NEXUS:</b> Welcome to the community!</div>
+      <div class="message"><b>Member:</b> Welcome everyone.</div>
+      <div class="message"><b>NEXUS:</b> Explore the branches to find your people.</div>
+    </div>
+    <form id="chatForm">
+      <input id="chatInput" placeholder="Write a message..." required>
+      <button class="action">Send</button>
+    </form>
+    <p class="small">Prototype chat: messages are only visible in this browser.</p>
+  </div>
 </section>
+
+<section class="page" id="discover">
+  <h1>Discover</h1>
+  <p class="muted">Find communities that interest you.</p>
+  <div class="grid">
+    <div class="card"><h2>🎮 Gaming</h2><p>Meet other players.</p><button class="action">Explore</button></div>
+    <div class="card"><h2>🎨 Creative</h2><p>Share ideas and projects.</p><button class="action">Explore</button></div>
+    <div class="card"><h2>💬 Social</h2><p>Meet new people.</p><button class="action">Explore</button></div>
+  </div>
+</section>
+
+<section class="page" id="private">
+  <h1>Private Communities</h1>
+  <div class="card">
+    <h2>🔒 Your private spaces</h2>
+    <p>Private communities are invitation-only.</p>
+    <p class="small">Creating a community requires verified two-step verification or NEXUS Plus. This is a prototype; account verification is not connected yet.</p>
+    <button class="action" onclick="alert('Account verification is not connected in this prototype.')">Create a private GC</button>
+  </div>
+</section>
+
+<section class="page" id="friends">
+  <h1>Friends & Messages</h1>
+  <div class="card">
+    <h2>Your friends</h2>
+    <p class="muted">Your friend list will appear here.</p>
+    <p class="small">Friend requests and direct messages are not connected yet.</p>
+  </div>
+</section>
+
+<section class="page" id="voice">
+  <h1>Voice Rooms</h1>
+  <p class="muted">Talk with your community.</p>
+  <div class="card">
+    <h2>🎙 Community Voice Room</h2>
+    <p id="voiceStatus" class="status">You are not in a room.</p>
+    <button class="action" onclick="joinVoice()">Join Room</button>
+    <button class="action secondary" onclick="toggleMute()">Mute / Unmute</button>
+    <button class="action secondary" onclick="leaveVoice()">Leave Room</button>
+    <p class="small">Voice chat is a visual demo only. Live microphone and audio connections have not been configured.</p>
+  </div>
+  <div class="card">
+    <h2>🌧 Ambient Audio</h2>
+    <p class="muted">Choose an atmosphere for your space.</p>
+    <select id="ambience" style="padding:10px;background:#293632;color:white;border-radius:8px">
+      <option>Rain</option>
+      <option>Ocean</option>
+      <option>Calm instrumental</option>
+      <option>Atmospheric gaming</option>
+    </select>
+    <p class="small">Audio playback will be added later. Nothing plays automatically.</p>
+  </div>
+</section>
+
+<section class="page" id="studio">
+  <h1>Game Studio</h1>
+  <div class="card">
+    <h2>🎮 Create something</h2>
+    <p>Design mini-games, custom rules and private game rooms.</p>
+    <button class="action" onclick="alert('Game creation tools are coming soon!')">Create a Game</button>
+  </div>
+</section>
+
+<section class="page" id="library">
+  <h1>Game Library</h1>
+  <div class="card">
+    <h2>🕹 Community Games</h2>
+    <p>Discover, rate and favorite games made by the NEXUS community.</p>
+    <p class="muted">Your game collection will appear here.</p>
+  </div>
+</section>
+
+<section class="page" id="soundboard">
+  <h1>Soundboard</h1>
+  <div class="card">
+    <h2>🔊 Your sounds</h2>
+    <p>Create sound categories, upload sounds and organize favorites.</p>
+    <button class="action" onclick="alert('Soundboard tools are coming soon!')">Add a Sound</button>
+  </div>
+</section>
+
+<section class="page" id="profile">
+  <h1>Your Profile</h1>
+  <div class="card">
+    <h2>NEXUS Member</h2>
+    <p class="muted">Your profile customization will appear here.</p>
+    <span class="status">Member</span>
+    <p class="small">The Veteran badge will automatically appear after an account reaches two years.</p>
+  </div>
+</section>
+
+<section class="page" id="plus">
+  <h1>✦ NEXUS Plus</h1>
+  <p class="muted">More ways to customize your space.</p>
+  <div class="card">
+    <h2>Extra customization</h2>
+    <ul>
+      <li>More profile themes and accent colors</li>
+      <li>Animated banners and backgrounds</li>
+      <li>Exclusive profile effects</li>
+      <li>Custom chat themes</li>
+      <li>Extra Game Studio customization</li>
+      <li>Extra Soundboard customization</li>
+    </ul>
+    <p class="small">This is a feature preview. No payment system is connected.</p>
+  </div>
+</section>
+
+<section class="page" id="settings">
+  <h1>Settings</h1>
+  <div class="card">
+    <h2>Account & Security</h2>
+    <p>Account settings and two-step verification.</p>
+    <button class="action" onclick="alert('Account security setup is not connected yet.')">Security Settings</button>
+  </div>
+  <div class="card">
+    <h2>Privacy & Safety</h2>
+    <p>Blocking, reporting and community privacy controls will be available here.</p>
+  </div>
+</section>
+
 </main>
+</div>
+
 <script>
-function showPage(id) {
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
-}
-document.getElementById('chatForm').addEventListener('submit',function(e){
- e.preventDefault();
- const input=document.getElementById('messageInput');
- if(!input.value.trim())return;
- const item=document.createElement('div');
- item.className='message';
- const name=document.createElement('b');
- name.textContent='You';
- const content=document.createElement('small');
- content.textContent=input.value;
- item.append(name,document.createElement('br'),content);
- document.getElementById('messages').appendChild(item);
- input.value='';
+const navButtons = document.querySelectorAll('nav button');
+const pages = document.querySelectorAll('.page');
+
+navButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    navButtons.forEach(item => item.classList.remove('active'));
+    pages.forEach(page => page.classList.remove('active'));
+    button.classList.add('active');
+    document.getElementById(button.dataset.page).classList.add('active');
+  });
 });
+
+document.getElementById('chatForm').addEventListener('submit', function(event) {
+  event.preventDefault();
+  const input = document.getElementById('chatInput');
+  if (!input.value.trim()) return;
+  const message = document.createElement('div');
+  message.className = 'message';
+  const name = document.createElement('b');
+  name.textContent = 'You: ';
+  message.appendChild(name);
+  message.appendChild(document.createTextNode(input.value));
+  document.getElementById('chat').appendChild(message);
+  input.value = '';
+  document.getElementById('chat').scrollTop =
+    document.getElementById('chat').scrollHeight;
+});
+
+let inVoice = false;
+let muted = false;
+
+function joinVoice() {
+  inVoice = true;
+  document.getElementById('voiceStatus').textContent =
+    'Demo: You joined the room. Live audio is not connected.';
+}
+
+function toggleMute() {
+  if (!inVoice) {
+    document.getElementById('voiceStatus').textContent =
+      'Join the room first. This is only a demo.';
+    return;
+  }
+  muted = !muted;
+  document.getElementById('voiceStatus').textContent =
+    muted ? 'Demo: Muted.' : 'Demo: Unmuted. Live audio is not connected.';
+}
+
+function leaveVoice() {
+  inVoice = false;
+  muted = false;
+  document.getElementById('voiceStatus').textContent =
+    'You are not in a room.';
+}
 </script>
+
 </body>
 </html>
