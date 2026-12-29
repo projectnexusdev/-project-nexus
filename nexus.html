@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECT NEXUS</title>
+<style>
+:root {
+  --bg:#171C1B;
+  --panel:#202927;
+  --panel2:#293632;
+  --sage:#A6BBA9;
+  --teal:#91AEB9;
+  --text:#F1F3EF;
+  --muted:#A4AEA7;
+  --line:#39443F;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+button,input {font:inherit}
+button {
+  cursor:pointer;
+  border:0;
+  border-radius:10px;
+  padding:11px 15px;
+  color:var(--text);
+  background:var(--panel2);
+}
+button:hover {filter:brightness(1.2)}
+.app {display:flex;min-height:100vh}
+.sidebar {
+  width:245px;
+  background:#1D2522;
+  border-right:1px solid var(--line);
+  padding:24px 15px;
+  flex-shrink:0;
+}
+.logo {font-size:23px;font-weight:800;letter-spacing:2px}
+.tagline {color:var(--sage);font-size:10px;letter-spacing:3px;margin:7px 0 30px}
+.section-label {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  margin:22px 10px 9px;
+}
+.nav {
+  width:100%;
+  text-align:left;
+  background:transparent;
+  margin:3px 0;
+  color:#D9E0DA;
+}
+.nav.active,.nav:hover {background:var(--panel2);color:var(--sage)}
+.main {flex:1;min-width:0}
+.topbar {
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+  border-bottom:1px solid var(--line);
+}
+.status {color:var(--sage);font-size:12px}
+.content {padding:30px;max-width:1100px;margin:auto}
+.page {display:none}
+.page.active {display:block}
+h1 {font-size:30px;margin:0 0 9px}
+.subtitle {color:var(--muted);margin-bottom:25px}
+.card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:20px;
+  margin-bottom:17px;
+}
+.hero {
+  background:linear-gradient(130deg,#293D35,#25333B);
+  padding:28px;
+  border-radius:18px;
+  margin-bottom:20px;
+}
+.hero h2 {font-size:25px;margin:0 0 8px}
+.muted {color:var(--muted)}
+.pill {
+  display:inline-block;
+  color:var(--sage);
+  background:#34443B;
+  padding:6px 10px;
+  border-radius:30px;
+  font-size:11px;
+}
+.messages {min-height:230px}
+.message {
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+.message strong {color:var(--sage)}
+.chat-form {display:flex;gap:9px;margin-top:16px}
+.chat-form input,.field {
+  background:#151B19;
+  border:1px solid var(--line);
+  color:white;
+  border-radius:10px;
+  padding:13px;
+  min-width:0;
+  flex:1;
+}
+.primary {background:var(--sage);color:#17201A;font-weight:bold}
+.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.feature {min-height:125px}
+.feature h3 {margin-top:0}
+.voice-controls {display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.voice-status {color:var(--sage);margin-top:12px}
+.mobile-menu {display:none}
+@media(max-width:700px) {
+  .sidebar {width:190px;padding:17px 10px}
+  .content {padding:19px}
+  .topbar {padding:0 16px}
+}
+@media(max-width:520px) {
+  .app {display:block}
+  .sidebar {width:100%;padding:13px;display:flex;flex-wrap:wrap;gap:5px}
+  .logo {width:100%}
+  .tagline {width:100%;margin:0 0 8px}
+  .section-label {display:none}
+  .nav {width:auto;font-size:12px;padding:9px}
+  .topbar {height:52px}
+  h1 {font-size:25px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="logo">✦ NEXUS</div>
+  <div class="tagline">YOUR SPACE. YOUR PEOPLE.</div>
+
+  <div class="section-label">COMMUNITIES</div>
+  <button class="nav active" data-page="public">◈ Public GC</button>
+  <button class="nav" data-page="discover">⌕ Discover</button>
+  <button class="nav" data-page="private">▣ Private GCs</button>
+
+  <div class="section-label">SOCIAL</div>
+  <button class="nav" data-page="friends">♧ Friends</button>
+  <button class="nav" data-page="voice">◉ Voice Rooms</button>
+
+  <div class="section-label">GAMING</div>
+  <button class="nav" data-page="studio">✧ Game Studio</button>
+  <button class="nav" data-page="library">▤ Game Library</button>
+  <button class="nav" data-page="soundboard">♫ Soundboard</button>
+
+  <div class="section-label">ACCOUNT</div>
+  <button class="nav" data-page="profile">◎ Profile</button>
+  <button class="nav" data-page="plus">✦ NEXUS Plus</button>
+  <button class="nav" data-page="settings">⚙ Settings</button>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <strong>PROJECT NEXUS</strong>
+  <span class="status">● Prototype</span>
+</header>
+
+<div class="content">
+<section class="page active" id="public">
+  <div class="hero">
+    <span class="pill">PUBLIC COMMUNITY</span>
+    <h2>NEXUS PUBLIC GC</h2>
+    <p class="muted">Your central place to meet, talk and connect.</p>
+  </div>
+  <div class="card">
+    <h3>Community Chat</h3>
+    <div class="messages" id="messages">
+      <div class="message"><strong>NEXUS</strong><p>Welcome to PROJECT NEXUS!</p></div>
+      <div class="message"><strong>NEXUS</strong><p>Explore communities and meet new people.</p></div>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" placeholder="Write a message..." required>
+      <button class="primary">Send</button>
+    </form>
+    <p class="muted">Prototype messages only. They are not shared with other users.</p>
+  </div>
+</section>
+
+<section class="page" id="discover">
+  <h1>Discover</h1>
+  <p class="subtitle">Find communities that interest you.</p>
+  <div class="grid">
+    <div class="card feature"><h3>🎮 Gaming</h3><p class="muted">Gaming communities.</p></div>
+    <div class="card feature"><h3>🎨 Creative</h3><p class="muted">Art and creativity.</p></div>
+    <div class="card feature"><h3>💬 Social</h3><p class="muted">Meet new people.</p></div>
+  </div>
+</section>
+
+<section class="page" id="private">
+  <h1>Private Communities</h1>
+  <p class="subtitle">Invitation-only spaces.</p>
+  <div class="card"><h3>Your private GCs</h3><p class="muted">Invited communities will appear here.</p></div>
+</section>
+
+<section class="page" id="friends">
+  <h1>Friends</h1>
+  <p class="subtitle">Your NEXUS connections.</p>
+  <div class="card"><p class="muted">Your friends list will appear here.</p></div>
+</section>
+
+<section class="page" id="voice">
+  <div class="hero">
+    <span class="pill">VOICE ROOMS</span>
+    <h2>Talk together.</h2>
+    <p class="muted">A dedicated place for live community conversations.</p>
+  </div>
+  <div class="card">
+    <h3>Community Voice Room</h3>
+    <p class="muted" id="voiceStatus">You are not connected to a voice room.</p>
+    <div class="voice-controls">
+      <button class="primary" id="joinVoice">Join Room</button>
+      <button id="muteVoice" disabled>Mute</button>
+      <button id="deafenVoice" disabled>Deafen</button>
+      <button id="leaveVoice" disabled>Leave Room</button>
+    </div>
+    <p class="muted">Voice connection is not configured yet. These controls demonstrate the interface only; they do not start a live call.</p>
+  </div>
+  <div class="card">
+    <h3>Voice room features</h3>
+    <p>• Live conversations</p>
+    <p>• Mute and deafen controls</p>
+    <p>• Community voice rooms</p>
+    <p>• Room permissions and moderation</p>
+  </div>
+</section>
+
+<section class="page" id="studio">
+  <h1>Game Studio</h1>
+  <p class="subtitle">Create games for your communities.</p>
+  <div class="card"><h3>Your creations</h3><p class="muted">Your games will appear here.</p><button>Create Game</button></div>
+</section>
+
+<section class="page" id="library">
+  <h1>Game Library</h1>
+  <p class="subtitle">Discover community-made games.</p>
+  <div class="card"><p class="muted">The community game library is coming soon.</p></div>
+</section>
+
+<section class="page" id="soundboard">
+  <h1>Soundboard</h1>
+  <p class="subtitle">Your sounds, organized your way.</p>
+  <div class="card"><p class="muted">Your sound buttons and favorites will appear here.</p></div>
+</section>
+
+<section class="page" id="profile">
+  <h1>Your Profile</h1>
+  <div class="card"><h3>NEXUS Member</h3><p class="muted">Customize your profile and introduce yourself.</p></div>
+</section>
+
+<section class="page" id="plus">
+  <h1>NEXUS Plus</h1>
+  <p class="subtitle">More ways to customize your space.</p>
+  <div class="grid">
+    <div class="card"><h3>Profile Themes</h3><p class="muted">More colors and styles.</p></div>
+    <div class="card"><h3>Animated Effects</h3><p class="muted">Personalize your profile.</p></div>
+    <div class="card"><h3>Custom Layouts</h3><p class="muted">Make NEXUS yours.</p></div>
+  </div>
+</section>
+
+<section class="page" id="settings">
+  <h1>Settings</h1>
+  <div class="card"><h3>Account and Security</h3><p class="muted">Account settings and two-step verification will be configured when authentication is added.</p></div>
+</section>
+</div>
+</main>
+</div>
+
+<script>
+document.querySelectorAll(".nav").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".nav").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    button.classList.add("active");
+    document.getElementById(button.dataset.page).classList.add("active");
+  });
+});
+
+document.getElementById("chatForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const input = document.getElementById("chatInput");
+  if (!input.value.trim()) return;
+  const message = document.createElement("div");
+  message.className = "message";
+  const name = document.createElement("strong");
+  name.textContent = "You";
+  const content = document.createElement("p");
+  content.textContent = input.value;
+  message.append(name, content);
+  document.getElementById("messages").append(message);
+  input.value = "";
+});
+
+let joined = false;
+let muted = false;
+let deafened = false;
+
+const voiceStatus = document.getElementById("voiceStatus");
+const joinButton = document.getElementById("joinVoice");
+const muteButton = document.getElementById("muteVoice");
+const deafenButton = document.getElementById("deafenVoice");
+const leaveButton = document.getElementById("leaveVoice");
+
+function updateVoice() {
+  voiceStatus.textContent = joined
+    ? "In the demo voice room" + (muted ? " · Muted" : "") + (deafened ? " · Deafened" : "")
+    : "You are not connected to a voice room.";
+  muteButton.textContent = muted ? "Unmute" : "Mute";
+  deafenButton.textContent = deafened ? "Undeafen" : "Deafen";
+  muteButton.disabled = !joined;
+  deafenButton.disabled = !joined;
+  leaveButton.disabled = !joined;
+  joinButton.disabled = joined;
+}
+joinButton.addEventListener("click", () => { joined = true; updateVoice(); });
+muteButton.addEventListener("click", () => { muted = !muted; updateVoice(); });
+deafenButton.addEventListener("click", () => { deafened = !deafened; updateVoice(); });
+leaveButton.addEventListener("click", () => {
+  joined = false;
+  muted = false;
+  deafened = false;
+  updateVoice();
+});
+updateVoice();
+</script>
+</body>
+</html>
