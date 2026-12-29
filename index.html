@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECT NEXUS</title>
+<style>
+:root {
+  --bg:#171C1B;
+  --panel:#293632;
+  --sage:#A6BBA9;
+  --teal:#91AEB9;
+  --blue:#A3A9C7;
+  --lavender:#B9A9C6;
+  --taupe:#C6B69D;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:#f1f3ef;
+  font-family:Arial,sans-serif;
+}
+header {
+  padding:18px;
+  background:var(--panel);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #53645b;
+}
+.logo {font-size:23px;font-weight:bold;color:var(--sage)}
+main {display:flex;min-height:calc(100vh - 65px)}
+aside {
+  width:220px;
+  background:var(--panel);
+  padding:15px;
+}
+button {
+  border:0;
+  border-radius:9px;
+  padding:12px;
+  margin:5px 0;
+  cursor:pointer;
+  background:var(--sage);
+  color:#17201b;
+  font-weight:bold;
+}
+nav button {width:100%;text-align:left}
+section {flex:1;padding:22px;min-width:0}
+.chat {
+  background:var(--panel);
+  border-radius:14px;
+  padding:16px;
+  min-height:350px;
+  display:flex;
+  flex-direction:column;
+}
+#messages {flex:1;overflow:auto}
+.message {padding:10px;border-bottom:1px solid #526058}
+small {color:var(--sage)}
+form {display:flex;gap:8px;margin-top:12px}
+input {
+  flex:1;min-width:0;padding:12px;border-radius:8px;
+  border:1px solid #718176;background:#171C1B;color:white
+}
+.page {display:none}
+.page.active {display:block}
+@media(max-width:650px) {
+  main {display:block}
+  aside {width:100%}
+  nav {display:grid;grid-template-columns:repeat(2,1fr)}
+  section {padding:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">✦ NEXUS</div>
+  <div>YOUR SPACE. YOUR PEOPLE.</div>
+</header>
+<main>
+<aside>
+  <h3>COMMUNITIES</h3>
+  <nav>
+    <button onclick="showPage('public')">🌐 Public GC</button>
+    <button onclick="showPage('discover')">🔎 Discover</button>
+    <button onclick="showPage('private')">🔒 Private GCs</button>
+    <button onclick="showPage('friends')">👥 Friends</button>
+    <button onclick="showPage('games')">🎮 Game Studio</button>
+    <button onclick="showPage('library')">🕹 Game Library</button>
+    <button onclick="showPage('sound')">🔊 Soundboard</button>
+    <button onclick="showPage('profile')">👤 Profile</button>
+    <button onclick="showPage('settings')">⚙️ Settings</button>
+  </nav>
+</aside>
+<section>
+<div id="public" class="page active">
+<h2>NEXUS PUBLIC GC</h2>
+<p>Welcome to the community. Your space starts here.</p>
+<div class="chat">
+<div id="messages">
+<div class="message"><b>NEXUS</b><br><small>Welcome to PROJECT NEXUS!</small></div>
+<div class="message"><b>Community Member</b><br><small>Welcome everyone!</small></div>
+</div>
+<form id="chatForm">
+<input id="messageInput" placeholder="Write a message..." autocomplete="off">
+<button type="submit">Send</button>
+</form>
+</div>
+</div>
+<div id="discover" class="page"><h2>Discover Communities</h2><p>Find public communities to join.</p></div>
+<div id="private" class="page"><h2>Private Communities</h2><p>Private communities are invitation-only.</p></div>
+<div id="friends" class="page"><h2>Friends</h2><p>Your friends and direct messages will appear here.</p></div>
+<div id="games" class="page"><h2>Game Studio</h2><p>Create and share mini-games.</p></div>
+<div id="library" class="page"><h2>Game Library</h2><p>Discover community-created games.</p></div>
+<div id="sound" class="page"><h2>Soundboard</h2><p>Your custom soundboard will live here.</p></div>
+<div id="profile" class="page"><h2>Your Profile</h2><p>Customize your NEXUS identity.</p></div>
+<div id="settings" class="page"><h2>Settings</h2><p>Account and security settings.</p></div>
+</section>
+</main>
+<script>
+function showPage(id) {
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+document.getElementById('chatForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const input=document.getElementById('messageInput');
+ if(!input.value.trim())return;
+ const item=document.createElement('div');
+ item.className='message';
+ const name=document.createElement('b');
+ name.textContent='You';
+ const content=document.createElement('small');
+ content.textContent=input.value;
+ item.append(name,document.createElement('br'),content);
+ document.getElementById('messages').appendChild(item);
+ input.value='';
+});
+</script>
+</body>
+</html>
